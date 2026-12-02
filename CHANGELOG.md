@@ -6,7 +6,14 @@ publication, the version submitted to the Nimiq Mini Apps Competition (Cycle II)
 every change made since is listed below, with its commit, for traceability. Earlier development
 work is available in the Git history.
 
-## [1.1.11] — unreleased
+## [1.1.12] — unreleased
+
+- **No more 5 NIM reserve with Nimiq Pay 2.25.0 or later.** Nimiq Pay 2.25.0 (2026-12-01) includes
+  nimiq/nimiq-pay-app#148: Unstake, Finish unstaking and Switch are sent from your local account when it can pay the
+  fee. The app reads the Nimiq Pay version (`window.nimiqPay.version`) and, from 2.25.0, pre-fills and allows your
+  whole balance and hides the reserve notes. With an older or unreadable version, nothing changes (reserve kept).
+
+## [1.1.11] — 2026-11-26
 
 - **Validator NODENIMIQ2 (NQ51 7BS3 … KD4D) is closing.** Its card shows "Closing soon" and is listed last; stakers
   delegating to it see a notice with a button that shows the suggested validator, NIMIQ-JU.FR by @Ju (NQ40 FC4D … 10VT).

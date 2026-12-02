@@ -543,7 +543,7 @@
   <span class="credit-separator" aria-hidden="true">&middot;</span>
   <a class="credit-bug-link" href="https://github.com/Julien59247787/nimiq-app-validatorswipe/issues/new/choose" target="_blank" rel="noopener noreferrer" data-i18n="footer.reportBug">Signaler un bug</a>
   <span class="credit-separator" aria-hidden="true">&middot;</span>
-  <a class="credit-bug-link credit-version-link" href="https://github.com/Julien59247787/nimiq-app-validatorswipe/releases/tag/v1.1.11" target="_blank" rel="noopener noreferrer">v1.1.11</a>
+  <a class="credit-bug-link credit-version-link" href="https://github.com/Julien59247787/nimiq-app-validatorswipe/releases/tag/v1.1.12" target="_blank" rel="noopener noreferrer">v1.1.12</a>
   <a class="credit-mascot-link" href="https://dashboard.nimiq-ju.fr/" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir le tableau de bord des validateurs" data-i18n-aria="footer.mascotLink" title="Ouvrir le tableau de bord des validateurs" data-i18n-title="footer.mascotLink"><img class="credit-mascot" src="tux-nimiq-96.png" alt="" width="28" height="28" loading="lazy" decoding="async"></a>
 </div>
 
@@ -2647,7 +2647,7 @@
   // local account). That release is not known yet: SIGNALS_LOCAL_MIN_VERSION stays null and the reserve stays on.
   // Only a plain "x.y.z" version at or above the threshold switches it off; anything else keeps the reserve.
   // getCapabilities() above is kept for now (harmless: UnknownRequestError) and goes away in the next version.
-  var SIGNALS_LOCAL_MIN_VERSION = null;
+  var SIGNALS_LOCAL_MIN_VERSION = '2.25.0';  // first Nimiq Pay release with nimiq/nimiq-pay-app#148 (2026-12-01)
   function parseVersion(v){
     var m = /^v?(\d+)\.(\d+)\.(\d+)$/.exec(String(v == null ? '' : v).trim());
     return m ? [+m[1], +m[2], +m[3]] : null;
