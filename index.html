@@ -543,7 +543,7 @@
   <span class="credit-separator" aria-hidden="true">&middot;</span>
   <a class="credit-bug-link" href="https://github.com/Julien59247787/nimiq-app-validatorswipe/issues/new/choose" target="_blank" rel="noopener noreferrer" data-i18n="footer.reportBug">Signaler un bug</a>
   <span class="credit-separator" aria-hidden="true">&middot;</span>
-  <a class="credit-bug-link credit-version-link" href="https://github.com/Julien59247787/nimiq-app-validatorswipe/releases/tag/v1.1.13" target="_blank" rel="noopener noreferrer">v1.1.13</a>
+  <a class="credit-bug-link credit-version-link" href="https://github.com/Julien59247787/nimiq-app-validatorswipe/releases/tag/v1.1.14" target="_blank" rel="noopener noreferrer">v1.1.14</a>
   <a class="credit-mascot-link" href="https://dashboard.nimiq-ju.fr/" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir le tableau de bord des validateurs" data-i18n-aria="footer.mascotLink" title="Ouvrir le tableau de bord des validateurs" data-i18n-title="footer.mascotLink"><img class="credit-mascot" src="tux-nimiq-96.png" alt="" width="28" height="28" loading="lazy" decoding="async"></a>
 </div>
 
@@ -3134,7 +3134,7 @@
       renderShortlistCard();
       burstConfetti(90);
     }
-    if (errorModalOverlay.hidden) showSuccessModal(t(expect.msgKey).replace('{validator}', expect.name || ''));
+    if (errorModalOverlay.hidden) showSuccessModal(t(expect.msgKey).replace('{validator}', bidiIsolate(expect.name || '')));
   }
   function settleLockFromStatus(data){
     var p = readPending();
@@ -3457,6 +3457,10 @@
   }
 
   var activeDelegationBanner = $('activeDelegationBanner');
+  // 1.1.14: a Latin validator name inside a translated sentence is wrapped in Unicode isolates (FSI U+2068 / PDI U+2069)
+  // so that, in Arabic (RTL), the sentence's own punctuation stays at the end of the sentence instead of sticking to
+  // the name. Invisible and without effect in LTR languages; textContent is kept (no HTML).
+  function bidiIsolate(name){ return name ? '⁨' + name + '⁩' : ''; }
   function validatorNameForAddress(addr){
     if (!addr) return '';
     var norm = function(a){ return (a || '').replace(/\s+/g, ''); };
@@ -3476,15 +3480,15 @@
     var closingBox = $('closingValidatorBanner');
     var onClosing = !!(data && data.found && data.delegation && isClosingValidator(data.delegation));
     closingBox.hidden = !onClosing;
-    if (onClosing) $('closingValidatorText').textContent = t('app.closingValidator').replace('{successor}', validatorNameForAddress(SUCCESSOR_VALIDATOR));
+    if (onClosing) $('closingValidatorText').textContent = t('app.closingValidator').replace('{successor}', bidiIsolate(validatorNameForAddress(SUCCESSOR_VALIDATOR)));
     if (data && data.found && data.delegation){
-      $('activeDelegationText').textContent = t('app.activeDelegation').replace('{validator}', validatorNameForAddress(data.delegation));
+      $('activeDelegationText').textContent = t('app.activeDelegation').replace('{validator}', bidiIsolate(validatorNameForAddress(data.delegation)));
       activeDelegationBanner.hidden = false;
       return;
     }
     if (!delegated.length){ activeDelegationBanner.hidden = true; return; }
     var latest = delegated[delegated.length - 1];
-    $('activeDelegationText').textContent = t('app.activeDelegation').replace('{validator}', latest.name);
+    $('activeDelegationText').textContent = t('app.activeDelegation').replace('{validator}', bidiIsolate(latest.name));
     activeDelegationBanner.hidden = false;
   }
 
@@ -3583,7 +3587,7 @@
       // No wallet connected: nothing real was sent — clearly labeled as a demo, no confetti.
       delegated.push(v);
       renderDelegationHistory();
-      showSuccessModal(t(isSwitch ? 'app.demoModeSwitchSuccess' : 'app.demoModeSuccess').replace('{validator}', v.name));
+      showSuccessModal(t(isSwitch ? 'app.demoModeSwitchSuccess' : 'app.demoModeSuccess').replace('{validator}', bidiIsolate(v.name)));
       renderShortlistCard();
     }
 
