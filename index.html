@@ -2418,7 +2418,7 @@
       if (isCurrent && currentAddr) currentShown = true;
       var item = document.createElement('div');
       item.className = 'shortlist-item';
-      item.innerHTML = '<span>' + v.name + '</span><span class="badge' + (isCurrent ? '' : ' badge-past') + '">' +
+      item.innerHTML = '<span>' + escapeHtml(v.name) + '</span><span class="badge' + (isCurrent ? '' : ' badge-past') + '">' +
         (isCurrent ? t('app.delegatedBadge') : t('app.delegatedBadgePast')) + '</span>';
       shortlistList.appendChild(item);
     }
@@ -3353,7 +3353,7 @@
   }
 
   function cardHtml(v){
-    return '<div class="vname">' + v.name + '</div>' +
+    return '<div class="vname">' + escapeHtml(v.name) + '</div>' +
       '<div class="vtag">' + (v.closing ? t('app.closingBadge') : t('app.validatorTag')) + '</div>' +
       '<div class="v-metric">' +
         '<div class="v-metric-row"><span>' + t('app.uptime') + '</span><b>' + metricOrDash(v.availability, '%') + '</b></div>' +
@@ -3460,6 +3460,9 @@
   // 1.1.14: a Latin validator name inside a translated sentence is wrapped in Unicode isolates (FSI U+2068 / PDI U+2069)
   // so that, in Arabic (RTL), the sentence's own punctuation stays at the end of the sentence instead of sticking to
   // the name. Invisible and without effect in LTR languages; textContent is kept (no HTML).
+  // 1.1.14: a validator name comes from the API (validators-api registry) or from local storage; it is escaped before
+  // any innerHTML so that a name such as <b>x</b> is shown literally (no injected tag or link).
+  function escapeHtml(str){ return String(str == null ? '' : str).replace(/[&<>"']/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function bidiIsolate(name){ return name ? '⁨' + name + '⁩' : ''; }
   function validatorNameForAddress(addr){
     if (!addr) return '';

@@ -11,6 +11,9 @@ work is available in the Git history.
 ### Fixed
 - Arabic (RTL): a validator name inserted in a sentence (closing notice, "you delegate to" banner, success messages) no longer pulls the sentence's final punctuation next to it. The name is wrapped in Unicode isolates (U+2068/U+2069) and these three texts take their direction from their content (dir="auto"); no translation changed, no global RTL layout.
 
+### Security
+- Validator names from the API are HTML-escaped on the validator card and in the delegation history (they were inserted as HTML).
+
 ## [1.1.13] — 2026-12-03
 
 ### Changed
