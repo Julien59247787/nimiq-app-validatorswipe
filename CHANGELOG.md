@@ -9,7 +9,7 @@ work is available in the Git history.
 ## [1.1.14] — unreleased
 
 ### Fixed
-- Arabic (RTL): a validator name inserted in a sentence (closing notice, "you delegate to" banner, success messages) no longer pulls the sentence's final punctuation next to it. The name is wrapped in Unicode isolates (U+2068/U+2069); no translation changed.
+- Arabic (RTL): a validator name inserted in a sentence (closing notice, "you delegate to" banner, success messages) no longer pulls the sentence's final punctuation next to it. The name is wrapped in Unicode isolates (U+2068/U+2069) and these three texts take their direction from their content (dir="auto"); no translation changed, no global RTL layout.
 
 ## [1.1.13] — 2026-12-03
 

@@ -358,10 +358,10 @@
 
         <div class="active-delegation-banner" id="activeDelegationBanner" hidden>
           <span class="active-delegation-icon" aria-hidden="true">🛡️</span>
-          <span id="activeDelegationText"></span>
+          <span id="activeDelegationText" dir="auto"></span>
         </div>
         <div class="active-delegation-banner" id="closingValidatorBanner" style="flex-direction:column; color:var(--warn); border-color:var(--warn);" hidden>
-          <span id="closingValidatorText"></span>
+          <span id="closingValidatorText" dir="auto"></span>
           <button type="button" class="btn btn-ghost" id="closingShowSuccessorBtn" data-i18n="app.closingShowSuccessor" style="font-size:.85rem; padding:10px 14px; min-height:44px;"></button>
         </div>
         <p class="helptext" id="pendingNote" data-i18n="app.pendingConfirm" hidden>En attente de la confirmation de ta transaction par le réseau…</p>
@@ -550,7 +550,7 @@
 <div class="success-modal-overlay" id="successModalOverlay" hidden>
   <div class="success-modal" role="alertdialog" aria-modal="true" aria-labelledby="successModalHuman">
     <div class="success-modal-icon" aria-hidden="true">🛡️✨</div>
-    <p class="success-modal-human" id="successModalHuman"></p>
+    <p class="success-modal-human" id="successModalHuman" dir="auto"></p>
     <button type="button" class="btn btn-primary" id="successModalOkBtn" data-i18n="app.errorModalOk">OK</button>
   </div>
 </div>
