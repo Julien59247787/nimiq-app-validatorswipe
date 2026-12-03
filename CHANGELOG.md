@@ -6,7 +6,7 @@ publication, the version submitted to the Nimiq Mini Apps Competition (Cycle II)
 every change made since is listed below, with its commit, for traceability. Earlier development
 work is available in the Git history.
 
-## [1.1.13] — unreleased
+## [1.1.13] — 2026-12-03
 
 ### Changed
 - NQ51 (NODENIMIQ2) notice now says the validator is closed and no longer earns rewards: unstake, then choose another validator. Badge "Closing soon" becomes "Closed". All 11 languages.
