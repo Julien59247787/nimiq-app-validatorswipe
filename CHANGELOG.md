@@ -6,7 +6,7 @@ publication, the version submitted to the Nimiq Mini Apps Competition (Cycle II)
 every change made since is listed below, with its commit, for traceability. Earlier development
 work is available in the Git history.
 
-## [1.1.14] — unreleased
+## [1.1.14] — 2026-12-03
 
 ### Fixed
 - Arabic (RTL): a validator name inserted in a sentence (closing notice, "you delegate to" banner, success messages) no longer pulls the sentence's final punctuation next to it. The name is wrapped in Unicode isolates (U+2068/U+2069) and these three texts take their direction from their content (dir="auto"); no translation changed, no global RTL layout.
