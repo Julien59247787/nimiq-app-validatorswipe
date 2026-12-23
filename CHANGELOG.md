@@ -6,6 +6,11 @@ publication, the version submitted to the Nimiq Mini Apps Competition (Cycle II)
 every change made since is listed below, with its commit, for traceability. Earlier development
 work is available in the Git history.
 
+## [1.1.16] — 2026-12-23
+
+### Fixed
+- Arabic: the page no longer jumps up when a tab or the title is tapped. The hidden block that measures the card height was placed off-screen to the left, which is scrollable space in a right-to-left page; it is now placed on the side that does not scroll. No change in the other 10 languages, nor to any transaction.
+
 ## [1.1.15] — 2026-12-23
 
 ### Fixed

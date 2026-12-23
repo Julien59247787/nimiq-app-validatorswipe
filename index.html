@@ -565,7 +565,7 @@
   <span class="credit-separator" aria-hidden="true">&middot;</span>
   <a class="credit-bug-link" href="https://github.com/Julien59247787/nimiq-app-validatorswipe/issues/new/choose" target="_blank" rel="noopener noreferrer" data-i18n="footer.reportBug">Signaler un bug</a>
   <span class="credit-separator" aria-hidden="true">&middot;</span>
-  <a class="credit-bug-link credit-version-link" href="https://github.com/Julien59247787/nimiq-app-validatorswipe/releases/tag/v1.1.15" target="_blank" rel="noopener noreferrer">v1.1.15</a>
+  <a class="credit-bug-link credit-version-link" href="https://github.com/Julien59247787/nimiq-app-validatorswipe/releases/tag/v1.1.16" target="_blank" rel="noopener noreferrer">v1.1.16</a>
   <a class="credit-mascot-link" href="https://dashboard.nimiq-ju.fr/" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir le tableau de bord des validateurs" data-i18n-aria="footer.mascotLink" title="Ouvrir le tableau de bord des validateurs" data-i18n-title="footer.mascotLink"><img class="credit-mascot" src="tux-nimiq-96.png" alt="" width="28" height="28" loading="lazy" decoding="async"></a>
 </div>
 
@@ -3795,7 +3795,7 @@
     var width = cardStack.getBoundingClientRect().width || shortlistCardStack.getBoundingClientRect().width;
     if (!(width >= 200)) return;
     var probe = document.createElement('div');
-    probe.style.cssText = 'position:absolute; visibility:hidden; pointer-events:none; left:-9999px; top:0;';
+    probe.style.cssText = 'position:absolute; visibility:hidden; pointer-events:none; inset-inline-start:-9999px; top:0;';
     probe.style.width = width + 'px';
     document.body.appendChild(probe);
     var tallest = 0;
