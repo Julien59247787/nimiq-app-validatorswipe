@@ -2078,7 +2078,7 @@
       'app.retireSuccess': 'أكدت الشبكة إلغاء الستيك. تبقى عملات NIM مقفلة من 12 إلى 24 ساعة؛ ثم اضغط «إكمال إلغاء الستيك»، وأخيراً «استرداد أموالي».',
       'app.finishUnstakeBtn': 'إكمال إلغاء الستيك',
       'app.finishUnstakeSuccess': 'اكتمل إلغاء الستيك على الشبكة. اضغط «استرداد أموالي» لإعادة عملات NIM إلى محفظتك.',
-      'app.unstakeInProgress': 'إلغاء الستيك جارٍ: {amount} مقفلة. أي إلغاء جديد سيعيد بدء القفل، لذا هو معطّل حتى تُكمل إلغاء الستيك.',
+      'app.unstakeInProgress': 'إلغاء الستيك جارٍ: ⁦{amount}⁩ مقفلة. أي إلغاء جديد سيعيد بدء القفل، لذا هو معطّل حتى تُكمل إلغاء الستيك.',
       'app.outcomeUnknown': 'لم يتمكن Nimiq Pay من تأكيد ما إذا كانت المعاملة قد أُرسلت. لا تُرسلها مجدداً: تحقّق من حالتها في Nimiq Pay. يواصل التطبيق متابعة الشبكة وسيعرض النتيجة هنا.',
       'app.switchNeedsUnstake': 'لنقل الستيك إلى مُصدق آخر، يتطلب Nimiq خطوتين: أولاً ألغِ الستيك بالكامل (إلغاء الستيك)، ثم بعد قفل يدوم من 12 إلى 24 ساعة اختر هنا المُصدق الجديد؛ ينتقل الستيك إليه ويعود نشطاً. لم يُرسل شيء.',
       'app.txRejectedLocked': 'إذا ألغيت الستيك مؤخراً، فقد لا يكون القفل (من 12 إلى 24 ساعة) قد انتهى بعد: حاول لاحقاً.',
@@ -2628,7 +2628,7 @@
       return;
     }
     if (s.inactive_balance_luna > 0){
-      showErrorModal(t('app.unstakeInProgress').replace('{amount}', ltrIsolate(formatStake(s.inactive_balance_luna))), '');
+      showErrorModal(t('app.unstakeInProgress').replace('{amount}', formatStake(s.inactive_balance_luna)), '');
       return;
     }
     if (lockState() !== 'idle'){ applyLock(); return; }
@@ -3366,7 +3366,7 @@
     finishUnstakeBtn.disabled = lockState() !== 'idle' || !!(info && info.left > 0);
     var note = $('unstakeInProgressNote');
     note.hidden = !(inactive > 0);
-    if (inactive > 0) note.textContent = t('app.unstakeInProgress').replace('{amount}', ltrIsolate(formatStake(inactive))) + (info ? ' ' + unlockText(info) : '');
+    if (inactive > 0) note.textContent = t('app.unstakeInProgress').replace('{amount}', formatStake(inactive)) + (info ? ' ' + unlockText(info) : '');
     retireToggleBtn.disabled = inactive > 0 || !(active > 0);
     if (retireToggleBtn.disabled) retireForm.hidden = true;
     // Nimiq Pay sends these signalling transactions from its swap contract (HTLC), which is its normal spending
