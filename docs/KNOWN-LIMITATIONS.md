@@ -201,7 +201,8 @@ and reads a "no staker" answer again before a Create; the node itself is the ope
   error message now also says to wait a few seconds and try again.
 - **Still open on the Nimiq Pay side** (to be re-tested with the correct requests): Create stake from a swap contract
   built by merging several transfers.
-- **Right-to-left layout** is not implemented: Arabic is displayed with a left-to-right layout.
+- **Arabic** uses a right-to-left layout since 1.1.15. Its texts have not been reviewed by a native speaker, and the
+  layout has not been tested on a physical phone.
 - **Third-party CDNs.** Libraries and fonts are loaded from CDNs (jsDelivr, Google Fonts), so the
   page depends on their availability and they see visitors' IP addresses. The Mini App SDK is pinned to 0.1.0 since 1.1.2
   (a test, see the changelog); `@nimiq/core` and the Hub API are pinned too.

@@ -365,7 +365,6 @@ Ideas with no commitment on a date or a version. None of these is implemented ye
 
 **Internationalization**
 - Native-speaker review of the machine-translated languages.
-- Right-to-left layout (`dir="rtl"`) for Arabic.
 - Fallback to English instead of French when a key is missing, and refresh a code comment
   that still mentions a French default.
 
