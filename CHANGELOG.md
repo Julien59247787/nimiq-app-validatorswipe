@@ -6,7 +6,7 @@ publication, the version submitted to the Nimiq Mini Apps Competition (Cycle II)
 every change made since is listed below, with its commit, for traceability. Earlier development
 work is available in the Git history.
 
-## [1.1.15] — unreleased
+## [1.1.15] — 2026-12-23
 
 ### Fixed
 - Arabic: the page now reads from right to left (`dir="rtl"`, Arabic only): cards, bars, arrows, swipe direction, language menu, dialogs and fields are mirrored. A swipe to the right shows the next validator, as the arrows do.
