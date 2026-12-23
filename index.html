@@ -296,6 +296,28 @@
     .phone{ max-width:none; }
   }
 
+  /* 1.1.15: right-to-left layout. Every rule needs [dir="rtl"], set on <html> in Arabic only: no effect elsewhere. */
+  [dir="rtl"] body *{ letter-spacing:normal; }  /* spacing would pull joined Arabic letters apart */
+  [dir="rtl"] .lang-dropdown{ margin-left:0; margin-right:.25rem; }
+  [dir="rtl"] .lang-dropdown-menu{ right:auto; left:0; }
+  @media (max-width:640px){ [dir="rtl"] .lang-dropdown-menu{ left:-8px; } }
+  [dir="rtl"] .v-card.leaving-left{ transform: translateX(140%) rotate(18deg); }
+  [dir="rtl"] .v-card.leaving-right{ transform: translateX(-140%) rotate(-18deg); }
+  [dir="rtl"] .swipe-btn.nav{ transform:scaleX(-1); }  /* arrows point outwards again once the row is mirrored */
+  [dir="rtl"] .swipe-btn.nav:active{ transform:scale(-.94,.94); }
+  [dir="rtl"] .v-bar-fill{ background:linear-gradient(270deg, var(--signal), var(--signal-strong)); }
+  [dir="rtl"] .v-bar-fill.violet{ background:linear-gradient(270deg, var(--violet), var(--violet-strong)); }
+  /* names, descriptions and technical details come in their own language: own direction, aligned with the card */
+  [dir="rtl"] .v-card .vname, [dir="rtl"] .v-desc, [dir="rtl"] .shortlist-item > span:first-child, [dir="rtl"] .error-modal-tech p{ unicode-bidi:plaintext; text-align:right; }
+  [dir="rtl"] .num, [dir="rtl"] .v-metric-row b, [dir="rtl"] .my-stake-row b, [dir="rtl"] .credit-author-fr, [dir="rtl"] code{ direction:ltr; unicode-bidi:isolate; }
+  [dir="rtl"] .stat b{ text-align:right; }
+  [dir="rtl"] pre.code{ direction:ltr; text-align:left; }
+  [dir="rtl"] .retire-form{ text-align:right; }
+  [dir="rtl"] .tech li{ padding-left:0; padding-right:1.5em; }
+  [dir="rtl"] .tech li::before{ left:auto; right:0; }
+  [dir="rtl"] footer .meta{ text-align:left; }
+  [dir="rtl"] footer .meta div:first-child::after{ content:"\200E"; }  /* keeps the closing bracket of "Nimiq (NIM)" */
+
   @media (prefers-reduced-motion: reduce){
     html{ scroll-behavior:auto; }
     *{ animation-duration:0.001ms !important; transition-duration:0.001ms !important; }
@@ -543,7 +565,7 @@
   <span class="credit-separator" aria-hidden="true">&middot;</span>
   <a class="credit-bug-link" href="https://github.com/Julien59247787/nimiq-app-validatorswipe/issues/new/choose" target="_blank" rel="noopener noreferrer" data-i18n="footer.reportBug">Signaler un bug</a>
   <span class="credit-separator" aria-hidden="true">&middot;</span>
-  <a class="credit-bug-link credit-version-link" href="https://github.com/Julien59247787/nimiq-app-validatorswipe/releases/tag/v1.1.14" target="_blank" rel="noopener noreferrer">v1.1.14</a>
+  <a class="credit-bug-link credit-version-link" href="https://github.com/Julien59247787/nimiq-app-validatorswipe/releases/tag/v1.1.15" target="_blank" rel="noopener noreferrer">v1.1.15</a>
   <a class="credit-mascot-link" href="https://dashboard.nimiq-ju.fr/" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir le tableau de bord des validateurs" data-i18n-aria="footer.mascotLink" title="Ouvrir le tableau de bord des validateurs" data-i18n-title="footer.mascotLink"><img class="credit-mascot" src="tux-nimiq-96.png" alt="" width="28" height="28" loading="lazy" decoding="async"></a>
 </div>
 
@@ -1966,13 +1988,13 @@
     ar: {
       'header.chip': 'مسابقة Nimiq للتطبيقات المصغرة · الدورة الثالثة',
       'hero.eyebrow': 'تطبيق مصغر لـ Nimiq Pay',
-      'hero.title': 'اختر مُصدِّقك <em>بحركة واحدة</em>، وفوّض الصلاحيات بنقرة واحدة.',
-      'hero.lead': 'يحول تطبيق Validator Swipe عملية اختيار جهاز التحقق من Nimiq — التي غالبًا ما تكون عبارة عن صفحة جدول جافة — إلى قرار سريع ومستنير: درجة الثقة، ومعدل المكافأة، والتوافر. قم بالمقارنة، وقم بالتفويض، وستظل عملة NIM ملكك.',
-      'hero.ctaDemo': '🛡️ عرض أدوات التحقق',
+      'hero.title': 'اختر مُصدقك <em>بحركة واحدة</em>، وفوّض بنقرة واحدة.',
+      'hero.lead': 'يحوّل Validator Swipe اختيار مُصدق على شبكة Nimiq — وهو عادةً جدول أرقام جاف — إلى قرار سريع ومستنير: مؤشر الثقة، ونسبة المكافأة، والتوافر. قارن، وفوّض، وتبقى عملات NIM ملكك.',
+      'hero.ctaDemo': '🛡️ عرض المُصدقين',
       'hero.ctaFaq': 'من يدفع ماذا؟',
       'hero.ctaVideo': '🎬 مشاهدة فيديو العرض التوضيحي',
-      'hero.stat1': 'تكاليف الوفد',
-      'hero.stat2': 'انقر لتفويض',
+      'hero.stat1': 'رسوم التفويض',
+      'hero.stat2': 'نقرة للتفويض',
       'hero.stat3': 'أموالك تظل ملكك',
       'app.statusDemo': 'لم يتم الكشف عن المحفظة',
       'app.statusLive': 'تم الكشف عن محفظة',
@@ -1982,70 +2004,70 @@
       'app.browseTab': 'تصفح',
       'app.shortlistTab': 'المفضلة لديّ',
       'app.backAria': 'السابق',
-      'app.shortlistAria': 'تأجيل',
+      'app.shortlistAria': 'إضافة إلى المفضلة',
       'app.removeAria': 'إزالة من المفضلة',
-      'app.browseHelptext': 'التخزين المؤقت لا يكلف شيئًا ولا ينقل المسؤولية إلى أي جهة أخرى — إنه يضيف المُصدِّق إلى قائمة المفضلة لديك لمقارنته قبل الاختيار.',
-      'app.delegateHelptext': 'هنا، وهنا فقط، يتم سحب مبلغ حقيقي من محفظتك — وليس أبدًا خلال المسار العريض.',
+      'app.browseHelptext': 'الإضافة إلى المفضلة لا تكلّف شيئًا ولا تفوّض شيئًا — فهي تضيف المُصدق إلى قائمة المفضلة لديك فقط، لتقارن قبل الاختيار.',
+      'app.delegateHelptext': 'من هنا، ومن هنا فقط، ينطلق تفويض حقيقي من محفظتك — وليس أبدًا أثناء التصفح.',
       'app.shortlistEmptyHint': 'لا توجد عناصر مفضلة حتى الآن.<br>ارجع إلى &quot;تصفح&quot; لإضافة عناصر إلى قائمة المفضلة.',
-      'app.delegatedTitle': 'الرحلات التي تم القيام بها',
-      'app.delegatedEmpty': 'لا توجد وفود حتى الآن.',
+      'app.delegatedTitle': 'سجل التفويضات',
+      'app.delegatedEmpty': 'لا توجد تفويضات حتى الآن.',
       'app.stakeAmtLabel': 'المبلغ المراد تفويضه (NIM)',
-      'app.delegating': 'الوفد قيد الزيارة…',
-      'app.delegateError': 'فشلت المهمة أو تم إلغاؤها.',
+      'app.delegating': 'جارٍ التفويض…',
+      'app.delegateError': 'فشل التفويض أو تم إلغاؤه.',
       'app.trustScore': 'مؤشر الثقة',
       'app.rewardRate': 'نسبة المكافأة',
       'app.uptime': 'التوافر',
-      'app.stake': 'ستاكي',
+      'app.stake': 'الستيك',
       'app.reliability': 'الموثوقية',
       'app.validatorTag': 'مُصدق الشبكة',
-      'app.delegatedBadge': '🛡️ مندوب',
+      'app.delegatedBadge': '🛡️ تم التفويض',
       'app.fee': 'الرسوم',
-      'app.delegateFailed': 'فشلت عملية الإرسال أو تم إلغاؤها — يرجى إعادة المحاولة.',
-      'app.switchNote': 'يؤدي التبديل إلى المُصدِّق إلى نقل كامل حصتك الحالية إلى هذا المُصدِّق — ولا حاجة إلى NIM جديد.',
+      'app.delegateFailed': 'فشل التفويض أو تم إلغاؤه — حاول مرة أخرى.',
+      'app.switchNote': 'تغيير المُصدق ينقل كامل الستيك الحالي لديك إلى هذا المُصدق — ولا حاجة إلى عملات NIM جديدة.',
       'app.pendingConfirm': 'في انتظار تأكيد الشبكة لمعاملتك…',
-      'app.statusUnreadable': 'تعذر قراءة حالة المشاركة الخاصة بك — حاول مرة أخرى بعد قليل.',
+      'app.statusUnreadable': 'تعذّرت قراءة حالة الستيك الخاص بك — حاول مرة أخرى بعد قليل.',
       'app.duplicateIgnored': 'تم إرسال هذا الإجراء للتو — يرجى الانتظار بضع ثوانٍ حتى تقوم الشبكة بتأكيده.',
       'app.amountHintNoMainBalance': 'يظهر رصيدك المتاح في Nimiq Pay. أدخل المبلغ المراد تفويضه.',
       'app.titleAria': 'العودة إلى أعلى التطبيق',
       'app.delegateAmountRequired': 'أدخل مبلغًا للتفويض قبل التأكيد.',
-      'app.stakeAmtPlaceholder': 'أدخل هنا كمية NIM المراد إيداعها',
+      'app.stakeAmtPlaceholder': 'أدخل هنا كمية NIM المراد تفويضها',
       'app.demoModeSuccess': '🧪 وضع تجريبي — لم يتم إرسال أي شيء. هكذا سيبدو التفويض الناجح إلى {validator}.',
-      'app.demoModeSwitchSuccess': '🧪 وضع تجريبي — لم يتم إرسال أي شيء. هكذا سيبدو تحويل حصتك إلى {validator}.',
+      'app.demoModeSwitchSuccess': '🧪 وضع تجريبي — لم يتم إرسال أي شيء. هكذا سيبدو نقل الستيك الخاص بك إلى {validator}.',
       'how.eyebrow': 'كيف يعمل',
       'how.title': 'المقارنة، ثم التفويض',
-      'how.lead': 'مصمم لمن لديه رأس مال استثماري (NIM) يرغب في استثماره، لكنه لا يرغب في تحليل جدول إحصائي.',
-      'how.step1Title': 'أنت تقارن الخرائط',
-      'how.step1Body': 'يعرض كل مُصدق درجة الثقة الخاصة به، ومعدل المكافأة، ومدى توفره — أي المعلومات الأساسية، دون استخدام مصطلحات متخصصة.',
-      'how.step2Title': 'اختر أنت',
-      'how.step2Body': 'تخطَّ المُصدِّقين الذين لا يهمُّونك، واحتفظ بمن تريد دعمهم.',
-      'how.step3Title': 'تفوض المهام، وتظل المالك',
-      'how.step3Body': 'يتم تفويض الصلاحية من محفظتك بعد تأكيدك الأصلي. ولا يحتفظ المُصدِّق بأموالك أبدًا — يمكنك سحبها متى شئت.',
+      'how.lead': 'مصمم لمن يملك عملات NIM ويريد أن تحقق له مكافآت، دون التدقيق في جدول إحصاءات.',
+      'how.step1Title': 'تقارن البطاقات',
+      'how.step1Body': 'يعرض كل مُصدق مؤشر الثقة ونسبة المكافأة والتوافر — المعلومات الأساسية، دون مصطلحات معقدة.',
+      'how.step2Title': 'تختار',
+      'how.step2Body': 'تخطَّ المُصدقين الذين لا يهمّونك، واحتفظ بمن تريد دعمهم.',
+      'how.step3Title': 'تفوّض وتظل المالك',
+      'how.step3Body': 'ينطلق التفويض من محفظتك بعد تأكيدك فيها. ولا يحتفظ المُصدق بأموالك أبدًا — يمكنك سحب التفويض متى شئت.',
       'faq.eyebrow': 'من يدفع ماذا؟',
-      'faq.title': 'التفويض ليس نقلًا',
-      'faq.lead': 'هذا هو الجانب الذي غالبًا ما يُساء فهمه في عملية الـ«ستيكينغ» — وإليكم ما يحدث في الواقع.',
-      'faq.q1': 'هل يتلقى المُصدق أرقام NIM الخاصة بي؟',
-      'faq.a1': '<b>لا.</b> يظل التخصيص (stake) ضمن معاملة مرتبطة بمحفظتك الخاصة — فالمُصدق لا يتلقى أموالك ولا يحتفظ بها أبدًا، بل يكتفي بالتصديق على الكتل نيابة عنك.',
-      'faq.q2': 'من يتحمل التكاليف عند تفويض المهام؟',
+      'faq.title': 'التفويض ليس تحويلًا',
+      'faq.lead': 'هذه هي النقطة التي يُساء فهمها غالبًا بشأن الستيك — وإليك ما يحدث فعلًا.',
+      'faq.q1': 'هل يستلم المُصدق عملات NIM الخاصة بي؟',
+      'faq.a1': '<b>لا.</b> يبقى التفويض (الستيك) ضمن معاملة مرتبطة بمحفظتك الخاصة — فالمُصدق لا يستلم أموالك ولا يحتفظ بها أبدًا، بل يكتفي بالتصديق على الكتل نيابة عنك.',
+      'faq.q2': 'من يدفع ماذا عند التفويض؟',
       'faq.a2': '<b>أنت</b>، بمعنى أن هذه معاملتك — لكن لا يتم «إنفاق» أي مبلغ كعملية شراء: فستسترده بالكامل، ويمكنك سحبه لاحقًا.',
-      'faq.q3': 'وماذا عن التكاليف؟',
-      'faq.a3': '<b>في الغالبية العظمى من الحالات</b>، تبلغ التكلفة <b>صفر</b>ًا، شأنها شأن جميع معاملات Nimiq — ولا يُستثنى من ذلك التفويض.',
+      'faq.q3': 'وماذا عن الرسوم؟',
+      'faq.a3': '<b>0 في الغالبية العظمى من الحالات</b>، مثل جميع معاملات Nimiq — والتفويض ليس استثناءً.',
       'tech.eyebrow': 'التكامل التقني',
-      'tech.title': 'معاملة حقيقية للستيكينغ',
+      'tech.title': 'معاملة ستيك حقيقية',
       'tech.lead': 'تظل بيانات المُصدقين حقيقية دائمًا، حتى خارج Nimiq Pay. خارج Nimiq Pay يكون التفويض محاكىً ما لم تربط محفظة عبر Nimiq Hub. أما في Nimiq Pay، أو عبر Nimiq Hub خارجها، فإن كل تفويض يمثل معاملة حقيقية.',
       'tech.li1': 'الكشف التلقائي عن <code>window.nimiqPay</code> عند التحميل، مع التحويل إلى Nimiq Hub في حالة عدم وجوده',
-      'tech.li2': 'التفويض، أو إضافة حصة، أو تغيير المُصدق وفقًا للحالة الفعلية — <code>sendNewStakerTransaction()</code> / <code>sendStakeTransaction()</code> / <code>sendUpdateStakerTransaction()</code>',
-      'tech.li3': 'لم يتم اختراع أي بيانات خاصة بالمُصدقين في بيئة الإنتاج — المصدر: لوحة معلومات المُصدقين',
+      'tech.li2': 'التفويض، أو إضافة ستيك، أو تغيير المُصدق وفقًا للحالة الفعلية — <code>sendNewStakerTransaction()</code> / <code>sendStakeTransaction()</code> / <code>sendUpdateStakerTransaction()</code>',
+      'tech.li3': 'لا بيانات مُختلقة عن المُصدقين في بيئة الإنتاج — المصدر: لوحة معلومات المُصدقين',
       'tech.li4': 'العودة السلسة إلى وضع العرض التوضيحي في حالة عدم اكتشاف أي محفظة',
       'footer.desc': 'صُمم لمسابقة Nimiq للتطبيقات المصغرة (الدورة الثالثة). مفتوح المصدر، ومصنوع لـ Nimiq Pay.',
       'footer.network': 'الشبكة',
       'footer.status': 'الحالة',
       'footer.statusValue': 'يعمل على الشبكة الرئيسية: بيانات مُصدقين حقيقية وتفويض حقيقي داخل Nimiq Pay',
-      'footer.madeWith': 'مصنوع من',
+      'footer.madeWith': 'صُنع بـ',
       'footer.loveAria': 'الحب',
-      'footer.by': 'بقلم',
+      'footer.by': 'بواسطة',
       'footer.joinMe': 'انضم إليّ على',
       'footer.reportBug': 'الإبلاغ عن خطأ',
-      'footer.mascotLink': 'افتح لوحة معلومات المُصدِّقين',
+      'footer.mascotLink': 'افتح لوحة معلومات المُصدقين',
       'footer.discordAria': 'الانضمام إلى خادم Discord الخاص بـ @Ju',
       'footer.discordTitle': 'الانضمام إلى خادم Discord',
       'app.retireToggle': 'إلغاء الستيك',
@@ -2065,8 +2087,8 @@
       'app.unlockReady': 'تم فتح القفل: يمكنك إكمال إلغاء الستيك.',
       'app.needFreeNim': 'إذا كان رصيدك كله في الستيك، يحتاج Nimiq Pay إلى بعض عملات NIM المتاحة لإرسال إلغاء الستيك أو إكمال إلغاء الستيك أو تغيير المُصدق: استلم مبلغاً صغيراً أولاً. تبقى هذه العملات قابلة للاستخدام كالمعتاد في Nimiq Pay.',
       'app.signalWalletUpdating': 'إذا كنت قد استلمت أو استرددت NIM للتو، فقد يكون Nimiq Pay لا يزال يحدّث محفظتك: انتظر بضع ثوانٍ وحاول مرة أخرى.',
-      'app.reserveNote': 'تبقى {reserve} NIM في محفظة Nimiq Pay لكي يعمل إلغاء الستيك وإكمال إلغاء الستيك وتغيير المُصدق؛ لا يتم إنفاقها.',
-      'app.reserveExceeded': 'يمكنك إيداع {max} NIM كحد أقصى: يجب أن تبقى {reserve} NIM في Nimiq Pay لتتمكن من إلغاء الستيك لاحقاً. لم يُرسل شيء.',
+      'app.reserveNote': 'تبقى ⁦{reserve} NIM⁩ في محفظة Nimiq Pay لكي يعمل إلغاء الستيك وإكمال إلغاء الستيك وتغيير المُصدق؛ لا يتم إنفاقها.',
+      'app.reserveExceeded': 'يمكنك تفويض ⁦{max} NIM⁩ كحد أقصى: يجب أن تبقى ⁦{reserve} NIM⁩ في Nimiq Pay لتتمكن من إلغاء الستيك لاحقاً. لم يُرسل شيء.',
       'app.stakeMax': 'الحد الأقصى',
       'app.switchWaitUnlock': 'تم إلغاء الستيك لكنه مقفل حتى الكتلة {block} (تبقّى {blocks} كتلة). غيّر المُصدق بعد ذلك؛ لم يُرسل شيء.',
       'app.myStakeActiveLabel': 'الستيك النشط',
@@ -2075,13 +2097,13 @@
       'app.removeStakeBtn': 'استرداد أموالي',
       'app.removeStakeSuccess': 'تم استرداد الأموال! لقد عادت إلى محفظة Nimiq Pay الخاصة بك.',
       'app.browseGuidance': 'اختر المُصدقين المفضلين لديك عن طريق إضافتهم إلى قائمة المفضلة (⭐).',
-      'app.hubConnect': 'تسجيل الدخول',
-      'app.hubDisconnect': 'تسجيل الخروج',
-      'app.hubConnecting': 'تسجيل الدخول…',
+      'app.hubConnect': 'ربط المحفظة',
+      'app.hubDisconnect': 'فصل المحفظة',
+      'app.hubConnecting': 'جارٍ الربط…',
       'app.hubConnectError': 'فشل الاتصال بالمحفظة.',
       'app.removeStakeHubUnsupported': 'هذه الخطوة غير متاحة بعد عبر Nimiq Hub — افتح التطبيق في Nimiq Pay لاسترداد أموالك.',
       'app.nextAria': 'التالي',
-      'app.delegatedBadgePast': 'التاريخ',
+      'app.delegatedBadgePast': 'سابق',
       'app.validatorsListError': 'يتعذر تحميل القائمة الكاملة للمُصدقين — يقتصر العرض على العقدتين المعروفتين.',
       'app.statusReadFailed': 'تعذّرت قراءة الستيك الخاص بك من الشبكة حالياً. قد لا يكون المعروض محدّثاً؛ سيحاول التطبيق مجدداً.',
       'app.closingValidator': 'هذا المُصدق مُغلق ولم يعد يُدرّ مكافآت: ألغِ الستيك، ثم اختر مُصدقاً آخر، مثلاً {successor}.',
@@ -2096,8 +2118,8 @@
       'app.createNeedsSingleTransfer': 'تعذّر إنشاء أول ستيك لك. مع Nimiq Pay قد يحدث هذا عندما تصل عملات NIM الخاصة بك على عدة تحويلات. في الوقت الحالي يجب أن تأتي عملات NIM من تحويل واحد. طريقة بسيطة: أنشئ محفظة مؤقتة على wallet.nimiq.com (وخذ نسخة احتياطية منها أولًا)، أرسل إليها كل عملات NIM من Nimiq Pay، ثم أعدها في تحويل واحد، وانتظر انتهاء «Processing funds» ثم حاول مجددًا. تحقّق دائمًا من العنوان بعناية. بعد إنشاء أول ستيك، تعمل الإضافة إليه بشكل طبيعي.',
       'app.unlockContinue': 'لم تُرسل؟ إلغاء القفل',
       'app.delegateSuccess': 'تفويض ناجح! أنت تفوض الآن إلى {validator}.',
-      'app.delegateSwitchSuccess': 'تم التبديل! أصبح رصيدك الحالي موكلًا الآن إلى {validator}.',
-      'app.activeDelegation': 'أنت تفوض حالياً {validator}',
+      'app.delegateSwitchSuccess': 'تم التبديل! الستيك الحالي لديك مفوَّض الآن إلى {validator}.',
+      'app.activeDelegation': 'أنت تفوّض حاليًا إلى {validator}',
       'app.errorModalOk': 'حسناً',
       'app.errorModalTechToggle': 'التفاصيل الفنية',
       'app.delegateFailedDetail': 'التفاصيل الفنية:',
@@ -2120,6 +2142,10 @@
   }
   var currentLang = detectLang();
   function getLang(){ return currentLang; }
+  function isRtl(){ return currentLang === 'ar'; }
+  // 1.1.15: in Arabic, a number with its unit ("1.09M NIM", "5.00%") or a technical detail is wrapped in a left-to-right
+  // isolate (LRI U+2066 / PDI U+2069) so it keeps its own order. In the other languages the text is returned unchanged.
+  function ltrIsolate(s){ return isRtl() ? '\u2066' + s + '\u2069' : s; }
   function setLang(lang){
     if (SUPPORTED_LANGS.indexOf(lang) === -1) return;
     currentLang = lang;
@@ -2216,6 +2242,8 @@
 
   function applyStaticTranslations(){
     document.documentElement.lang = currentLang;
+    // 1.1.15: right-to-left layout in Arabic only; every other language keeps the page without any dir attribute
+    if (isRtl()) document.documentElement.dir = 'rtl'; else document.documentElement.removeAttribute('dir');
     document.querySelectorAll('[data-i18n]').forEach(function(el){
       el.innerHTML = t(el.getAttribute('data-i18n'));
     });
@@ -2332,7 +2360,7 @@
       if (box){
         var detail = (err && err.message) || String(err);
         $('validatorsListErrorHuman').textContent = t('app.validatorsListError');
-        $('validatorsListErrorTech').textContent = t('app.delegateFailedDetail') + ' ' + detail;
+        $('validatorsListErrorTech').textContent = t('app.delegateFailedDetail') + ' ' + ltrIsolate(detail);
         box.style.display = 'block';
       }
       applyStoredFavorites(true);
@@ -2600,7 +2628,7 @@
       return;
     }
     if (s.inactive_balance_luna > 0){
-      showErrorModal(t('app.unstakeInProgress').replace('{amount}', formatStake(s.inactive_balance_luna)), '');
+      showErrorModal(t('app.unstakeInProgress').replace('{amount}', ltrIsolate(formatStake(s.inactive_balance_luna))), '');
       return;
     }
     if (lockState() !== 'idle'){ applyLock(); return; }
@@ -3338,7 +3366,7 @@
     finishUnstakeBtn.disabled = lockState() !== 'idle' || !!(info && info.left > 0);
     var note = $('unstakeInProgressNote');
     note.hidden = !(inactive > 0);
-    if (inactive > 0) note.textContent = t('app.unstakeInProgress').replace('{amount}', formatStake(inactive)) + (info ? ' ' + unlockText(info) : '');
+    if (inactive > 0) note.textContent = t('app.unstakeInProgress').replace('{amount}', ltrIsolate(formatStake(inactive))) + (info ? ' ' + unlockText(info) : '');
     retireToggleBtn.disabled = inactive > 0 || !(active > 0);
     if (retireToggleBtn.disabled) retireForm.hidden = true;
     // Nimiq Pay sends these signalling transactions from its swap contract (HTLC), which is its normal spending
@@ -3368,7 +3396,7 @@
         '<div class="v-bar"><div class="v-bar-fill" style="width:' + (v.reward || 0) + '%"></div></div>' +
       '</div>' +
       '<div class="v-metric-row" style="margin-top:6px; color:var(--text-faint); font-size:.76rem;">' +
-        '<span>' + t('app.stake') + ' ' + v.staked + ' · ' + t('app.fee') + ' ' + (v.fee != null ? v.fee.toFixed(2) + '%' : '—') + '</span>' +
+        '<span>' + t('app.stake') + ' ' + ltrIsolate(v.staked) + ' · ' + t('app.fee') + ' ' + ltrIsolate(v.fee != null ? v.fee.toFixed(2) + '%' : '—') + '</span>' +
       '</div>' +
       (v.desc ? '<p class="v-desc">' + v.desc + '</p>' : '');
   }
@@ -3389,6 +3417,7 @@
       if (ev.pointerId !== id) return;
       id = null;
       var dx = ev.clientX - sx, dy = ev.clientY - sy;
+      if (isRtl()) dx = -dx;   // 1.1.15: mirrored in Arabic (right = next, left = previous), like the arrows
       if (Math.abs(dx) < 50 || Math.abs(dx) < 1.5 * Math.abs(dy) || Date.now() < busyUntil) return;
       var b = dx < 0 ? nextBtnEl : prevBtn;
       if (!b || b.disabled || b.offsetParent === null) return;

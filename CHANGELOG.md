@@ -6,6 +6,13 @@ publication, the version submitted to the Nimiq Mini Apps Competition (Cycle II)
 every change made since is listed below, with its commit, for traceability. Earlier development
 work is available in the Git history.
 
+## [1.1.15] — unreleased
+
+### Fixed
+- Arabic: the page now reads from right to left (`dir="rtl"`, Arabic only): cards, bars, arrows, swipe direction, language menu, dialogs and fields are mirrored. A swipe to the right shows the next validator, as the arrows do.
+- Arabic: amounts, percentages, addresses and validator names keep their own order inside Arabic text (the "Staked · Fee" line in particular).
+- Arabic: mistranslated texts corrected (delegation history, favorites, errors, FAQ) and one single word used for staking, delegation and validator. No change to the other 10 languages, nor to any transaction.
+
 ## [1.1.14] — 2026-12-03
 
 ### Fixed
